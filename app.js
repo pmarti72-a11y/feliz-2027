@@ -1126,6 +1126,37 @@
     });
   }
 
+  // Escribe el titular letra a letra. El texto completo ocupa su sitio desde el principio,
+  // así las líneas no saltan mientras se escribe.
+  const TYPE_CHARS_PER_SEC = 30;
+  let typeTimer = null;
+  function typeBulletinText(text) {
+    clearInterval(typeTimer);
+    if (prefersReducedMotion) {
+      rdsText.textContent = text;
+      return;
+    }
+    const full = document.createElement('span');
+    full.className = 'sr-only';
+    full.textContent = text;
+    const line = document.createElement('span');
+    line.setAttribute('aria-hidden', 'true');
+    const done = document.createElement('span');
+    const rest = document.createElement('span');
+    rest.className = 'type-rest';
+    rest.textContent = text;
+    line.append(done, rest);
+    rdsText.replaceChildren(full, line);
+
+    const startedAt = performance.now();
+    typeTimer = setInterval(() => {
+      const n = Math.min(text.length, Math.floor(((performance.now() - startedAt) / 1000) * TYPE_CHARS_PER_SEC));
+      done.textContent = text.slice(0, n);
+      rest.textContent = text.slice(n);
+      if (n >= text.length) clearInterval(typeTimer);
+    }, 33);
+  }
+
   function showBulletinItem(index, animate = true) {
     const item = BULLETIN_ITEMS[index % BULLETIN_ITEMS.length];
     state.bulletinIdx = index % BULLETIN_ITEMS.length;
@@ -1133,7 +1164,7 @@
     if (!animate) {
       rdsTag.textContent = item.tag;
       rdsCounter.textContent = `${state.bulletinIdx + 1} / ${BULLETIN_ITEMS.length}`;
-      rdsText.textContent = item.text;
+      typeBulletinText(item.text);
       return;
     }
 
@@ -1142,7 +1173,7 @@
     setTimeout(() => {
       rdsTag.textContent = item.tag;
       rdsCounter.textContent = `${state.bulletinIdx + 1} / ${BULLETIN_ITEMS.length}`;
-      rdsText.textContent = item.text;
+      typeBulletinText(item.text);
       rdsText.classList.remove('is-switching');
       state.bulletinSwitching = false;
     }, 180);
@@ -1170,6 +1201,7 @@
     if (rdsNextLabel) rdsNextLabel.textContent = '↻ Repetir';
     if (rdsText) {
       rdsText.classList.remove('is-switching');
+      clearInterval(typeTimer);
       rdsText.textContent = 'Pulsa aquí para volver a escuchar la emisión completa de 20.27 FM.';
     }
     if (rdsProgressFill) rdsProgressFill.style.width = '100%';
@@ -1538,7 +1570,7 @@
     });
 
     ectx.fillStyle = '#fcf6ea';
-    ectx.font = 'italic 400 62px "Cormorant Garamond", Georgia, serif';
+    ectx.font = '600 62px "Caveat", "Cormorant Garamond", cursive';
     ectx.fillText('Menos interferencias y mejor sintonía.', ew / 2, 815);
     ectx.fillText('Que 2027 suene exactamente', ew / 2, 900);
     ectx.fillText('como a ti te gusta.', ew / 2, 985);
