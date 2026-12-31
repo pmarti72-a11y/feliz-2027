@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14110f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <title>Sintoniza 20.27 FM — Feliz 2027</title>
+  <meta name="description" content="Gira el dial de la radio hasta 20.27 FM para dejar atrás el ruido de 2026 y estrenar el nuevo año." />
+
+  <!-- Vista previa para WhatsApp / Open Graph (lista para pmarti72-a11y/feliz-2027) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://pmarti72-a11y.github.io/feliz-2027/" />
+  <meta property="og:title" content="Sintoniza 20.27 FM 📻 Feliz 2027" />
+  <meta property="og:description" content="Gira el dial con el dedo hasta clavar la frecuencia 20.27 FM." />
+  <meta property="og:image" content="https://pmarti72-a11y.github.io/feliz-2027/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://pmarti72-a11y.github.io/feliz-2027/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dial analógico iluminado en ámbar sintonizado en 20.27 FM" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sintoniza 20.27 FM 📻 Feliz 2027" />
+  <meta name="twitter:description" content="Gira el dial con el dedo hasta clavar la frecuencia 20.27 FM." />
+  <meta name="twitter:image" content="https://pmarti72-a11y.github.io/feliz-2027/og-preview.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <main class="studio" id="studio" aria-label="Radio interactiva Sintoniza 20.27 FM">
+    <!-- Partículas / ondas sutiles de ambiente -->
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <!-- Cabecera minimalista -->
+    <header class="hud-top">
+      <div class="model-tag">
+        <span class="power-led" id="powerLed" aria-hidden="true"></span>
+        <span>HI-FI FM · 2027</span>
+      </div>
+
+      <div class="hud-actions">
+        <div class="signal-bars" id="signalBars" aria-label="Intensidad de señal">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="soundToggle"
+          aria-label="Activar o silenciar sonido"
+          aria-pressed="true"
+          title="Sonido"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+            <line x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONSOLA DE RADIO ANALÓGICA HI-FI (Acto 1: Sintonizar 20.27 FM) -->
+    <section class="radio-deck" id="radioDeck" aria-label="Sintonizador FM">
+      <!-- Tornillos minimalistas de precisión -->
+      <span class="screw s-tl" aria-hidden="true"></span>
+      <span class="screw s-tr" aria-hidden="true"></span>
+      <span class="screw s-bl" aria-hidden="true"></span>
+      <span class="screw s-br" aria-hidden="true"></span>
+
+      <!-- Rejilla de altavoz perforada estilo Braun + luz cálida de válvula -->
+      <div class="speaker-bar" aria-hidden="true">
+        <div class="speaker-grille"></div>
+        <div class="tube-glow" id="tubeGlow"></div>
+      </div>
+
+      <div class="deck-header">
+        <h1 class="deck-prompt" id="deckPrompt">Sintoniza <strong>20.27 FM</strong></h1>
+        <p class="deck-sub" id="deckSub">Desliza el dial o gira la rueda hacia la derecha</p>
+      </div>
+
+      <!-- Pantalla de cristal retroiluminado con reflejo especular -->
+      <div class="tuner-glass" id="tunerGlass">
+        <div class="glass-glare" aria-hidden="true"></div>
+        <div class="glass-top-row">
+          <span class="band-pill">FM ESTÉREO</span>
+          <span class="stereo-lamp" id="stereoLamp">● EN SEÑAL</span>
+          <span class="freq-readout" id="freqReadout">19.88 <small>FM</small></span>
+        </div>
+
+        <!-- Regla analógica interactiva en canvas -->
+        <div class="scale-viewport" id="scaleViewport" role="slider" aria-label="Frecuencia FM" aria-valuemin="19.80" aria-valuemax="20.40" aria-valuenow="19.88" tabindex="0">
+          <canvas id="dialCanvas"></canvas>
+          <div class="needle" aria-hidden="true"></div>
+        </div>
+
+        <!-- Emisora captada en tiempo real -->
+        <div class="station-box" id="stationBox" aria-live="polite">
+          <span class="station-name" id="stationName">BANDA LIBRE · 2026</span>
+          <p class="station-quote" id="stationQuote">Desliza hacia 20.27 FM para dejar atrás el ruido…</p>
+        </div>
+      </div>
+
+      <!-- Panel inferior: Vúmetro analógico real + Rueda táctil + Ajuste fino -->
+      <div class="controls-zone">
+        <!-- Vúmetro analógico con aguja viva -->
+        <div class="vu-meter" aria-hidden="true">
+          <svg viewBox="0 0 96 54" class="vu-svg">
+            <path d="M 14 44 A 36 36 0 0 1 82 44" fill="none" stroke="rgba(242,190,107,0.32)" stroke-width="2" />
+            <path d="M 65 18 A 36 36 0 0 1 82 44" fill="none" stroke="rgba(255,98,56,0.75)" stroke-width="2.4" />
+            <text x="16" y="34" fill="rgba(242,190,107,0.65)" font-size="6" font-family="monospace">-20</text>
+            <text x="45" y="16" fill="rgba(242,190,107,0.75)" font-size="6" font-family="monospace">0</text>
+            <text x="72" y="34" fill="rgba(255,112,72,0.85)" font-size="6" font-family="monospace">+3</text>
+            <text x="48" y="42" text-anchor="middle" fill="rgba(242,190,107,0.55)" font-size="7" font-family="monospace" letter-spacing="1.5">VU</text>
+          </svg>
+          <div class="vu-needle" id="vuNeedle"></div>
+          <span class="vu-pivot"></span>
+        </div>
+
+        <button type="button" class="step-btn" id="stepDownBtn" aria-label="Bajar frecuencia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <div class="knob-wrap" id="knobWrap" aria-label="Rueda de sintonía">
+          <div class="knob" id="tuningKnob">
+            <span class="knob-marker" aria-hidden="true"></span>
+            <span class="knob-center" aria-hidden="true"></span>
+          </div>
+          <span class="knob-label">SINTONÍA</span>
+        </div>
+
+        <button type="button" class="step-btn" id="stepUpBtn" aria-label="Subir frecuencia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="deck-footer">
+        <button type="button" class="ghost-link" id="autoTuneBtn">
+          <span>Sintonizar 20.27 FM automáticamente →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- REVELACIÓN FINAL PROTAGONISTA (Acto 2: 20.27 FM en directo) -->
+    <section class="broadcast-reveal" id="broadcastReveal" aria-live="polite" hidden>
+      <div class="broadcast-badge">
+        <span class="onair-dot" aria-hidden="true"></span>
+        <span id="onAirLabel">20.27 FM · EN DIRECTO</span>
+        <span class="onair-clock" id="onAirClock">00:00</span>
+      </div>
+
+      <div class="reveal-card">
+        <h2 class="reveal-title">¡Feliz 2027!</h2>
+
+        <!-- Ecualizador vivo reactivo al audio real -->
+        <div class="eq-bars" id="eqBars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <p class="reveal-quote">
+          <span>Menos interferencias</span> <span>y mejor sintonía.</span><br />
+          Que 2027 suene exactamente<br />
+          como a ti te gusta.
+        </p>
+
+        <!-- Boletín RDS de Última Hora en 20.27 FM (toca para pasar de titular) -->
+        <button type="button" class="rds-bulletin" id="rdsBulletin" aria-label="Boletín de noticias de 20.27 FM: pulsa para ver el siguiente titular">
+          <div class="rds-head">
+            <span class="rds-tag" id="rdsTag">EL TIEMPO</span>
+            <span class="rds-meta">
+              <span id="rdsCounter">1 / 4</span>
+              <span class="rds-next" id="rdsNextLabel" aria-hidden="true">siguiente ›</span>
+            </span>
+          </div>
+          <p class="rds-text" id="rdsText">Cielos despejados de preocupaciones, brisa de buenas noticias y salud e ilusión todo el 2027.</p>
+          <div class="rds-progress" aria-hidden="true">
+            <div class="rds-progress-fill" id="rdsProgressFill"></div>
+          </div>
+        </button>
+      </div>
+
+      <p class="firework-tip" id="fireworkTip">Toca el fondo para lanzar fuegos y notas al ritmo de la música</p>
+
+      <div class="action-bar" role="group" aria-label="Acciones de la postal">
+        <button type="button" class="pill-btn pill-primary" id="saveCardBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Guardar postal</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="shareBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>Compartir</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="retuneBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          <span>Dial</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
